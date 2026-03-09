@@ -4,98 +4,110 @@ Weeb CLI için geliştirilen, resmi (QWHUEGQWUTWEGT) anime API'si için döküma
 
 ---
 
-## API Endpoints
+## API Dökümantasyonu
 
-### 1. Anime Listesi
-Tüm animeleri sayfalamalı olarak getirir.
+### Anime Listesi (GET /animes)
+Tüm animeleri sayfalamalı olarak listeler.
 
-*   **URL:** `/animes`
-*   **Metot:** `GET`
-*   **Query Parametreleri:**
-    *   `page` (Sayı): Sayfa numarası (Varsayılan: 1)
-    *   `limit` (Sayı): Sayfa başına öğe (Varsayılan: 20, Max: 50)
-*   **Yanıt Örneği:**
-    ```json
+**Parametreler:**
+- page: Sayfa numarası (Varsayılan: 1)
+- limit: Sayfa başına öğe (Varsayılan: 20)
+
+**Response (200 OK):**
+```json
+{
+  "data": [
     {
-      "data": [{ "id": "...", "name": "...", "slug": "...", "first_image": "..." }],
-      "page": 1,
-      "limit": 20
+      "id": "6781edaad8b0745f144982ef",
+      "name": "Ubel Blatt",
+      "slug": "ubel-blatt",
+      "first_image": "https://...",
+      "season_number": 1
     }
-    ```
+  ],
+  "page": 1,
+  "limit": 20
+}
+```
 
 ---
 
-### 2. Anime Detayı
-Belirli bir animenin tüm detaylarını (kategoriler, bölümler, ilişkili animeler) getirir.
+### Anime Detayi (GET /animes/:slug)
+Animenin bölümleri, kategorileri ve ilişkili içerikleriyle birlikte tüm detayını getirir.
 
-*   **URL:** `/animes/:slug`
-*   **Metot:** `GET`
-*   **Parametreler:**
-    *   `slug` (String): Animenin benzersiz URL adı.
-*   **Yanıt:** `id`, `name`, `description`, `categories`, `episodes`, `related_animes` vb. içeren tam obje.
+**Parametreler:**
+- :slug: Animenin benzersiz slug bilgisi (Orn: ubel-blatt).
 
----
-
-### 3. Anime Arama
-İsim veya açıklama içerisinde anahtar kelime araması yapar.
-
-*   **URL:** `/search`
-*   **Metot:** `GET`
-*   **Query Parametreleri:**
-    *   `q` (String): Arama terimi (Min: 2 karakter).
-
----
-
-### 4. Kategoriler
-Sistemdeki tüm kategorileri ve ID'lerini listeler.
-
-*   **URL:** `/categories`
-*   **Metot:** `GET`
-
----
-
-### 5. Kategoriye Göre Animeler
-Belirli bir kategori ID'sine sahip animeleri listeler.
-
-*   **URL:** `/categories/:id/animes`
-*   **Metot:** `GET`
+**Response (200 OK):**
+```json
+{
+  "data": {
+    "id": "6781edaad8b0745f144982ef",
+    "name": "Ubel Blatt",
+    "description": "Destansı bir fantastik macera...",
+    "categories": ["Aksiyon", "Macera"],
+    "episodes": [
+      {
+        "episode_number": 1,
+        "type": "TV",
+        "sources": [
+          { "label": "Primary (CDN)", "watch_url": "/watch/eyJpZCI6IjY3ODFlZGM3ZDhiMDc0NWYxNDQ5ODJmOSIsInNyYyI6ImJhY2tibGF6ZSIsInRzIjoxNzQxNTM4NTQzMTIxfQ==" },
+          { "label": "Mirror 1", "watch_url": "/watch/..." }
+        ]
+      }
+    ],
+    "related_animes": [
+      { "id": "...", "name": "...", "slug": "...", "first_image": "..." }
+    ]
+  }
+}
+```
 
 ---
 
-## Kategori ID Listesi
-
-Aşağıdaki ID'leri kullanarak `/categories/:id/animes` endpoint'inden filtreleme yapabilirsiniz:
-
-| ID | Kategori Adı | ID | Kategori Adı |
-| :--- | :--- | :--- | :--- |
-| **1** | Aksiyon | **18** | Mecha |
-| **2** | Askeri | **19** | Müzikal |
-| **3** | Bilim Kurgu | **20** | Okul |
-| **4** | Büyü | **21** | Polisiye |
-| **5** | Doğaüstü Güçler | **22** | Psikolojik |
-| **6** | Dram | **23** | Romantizm |
-| **7** | Ecchi | **24** | Seinen |
-| **8** | Fantastik | **25** | Shoujo |
-| **9** | Gerilim | **26** | Shounen |
-| **10** | Gizem | **27** | Spor |
-| **11** | Güçlü Ana Karakter | **28** | Süper Güçler |
-| **12** | Hafif Romantizm | **29** | Tarihi |
-| **13** | Harem | **30** | Yaşamdan Kesitler |
-| **14** | Isekai | **31** | Zayıftan Güçlüye |
-| **15** | Komedi | **32** | İntikam |
-| **16** | Korku | **33** | Şeytanlar |
-| **17** | Macera | | |
+### Video Stream (GET /watch/:token)
+**Not:** Bu endpoint doğrudan video verisini (binary) döner. Token'lar zaman damgası içerir ve geçicidir. HTML5 Video Player ile uyumludur (Range headers desteklenir).
 
 ---
 
-## Hata Kodları
+### Arama (GET /search)
+İsim bazlı hızlı arama yapar.
 
-| Kod | Açıklama |
+**Parametreler:**
+- q: Arama terimi (Minimum 2 karakter).
+
+**Response (200 OK):**
+```json
+{
+  "data": [
+    {
+      "id": "...",
+      "name": "One Piece",
+      "slug": "one-piece",
+      "first_image": "..."
+    }
+  ]
+}
+```
+
+---
+
+### Kategoriler ve Filtreleme
+
+| Endpoint | Aciklama |
 | :--- | :--- |
-| `400` | Hatalı istek (Eksik parametre vb.) |
-| `403` | Yasaklı (IP adresi Temp Ban yemiş olabilir) |
-| `404` | Kayıt bulunamadı |
-| `429` | Çok fazla istek (Rate Limit aşıldı) |
-| `500` | Sunucu hatası |
+| GET /categories | Tüm kategorileri ve ID'lerini listeler. |
+| GET /categories/:id/animes | Belirli bir kategori ID'sine sahip tüm animeleri listeler. |
 
-[Weeb CLI deposuna göz at](https://github.com/ewgsta/weeb-cli)
+**Kategori ID Tablosu:**
+1: Aksiyon, 2: Askeri, 3: Bilim Kurgu, 4: Büyü, 5: Doğaüstü, 6: Dram, 7: Ecchi, 8: Fantastik, 9: Gerilim, 10: Gizem... (Tamamı /categories endpoint'inden alınabilir).
+
+---
+
+## Hata Yonetimi
+
+- 400 Bad Request: Eksik veya hatalı parametre.
+- 403 Forbidden: IP Yasaklı veya Token Geçersiz.
+- 404 Not Found: Kayıt bulunamadı.
+- 429 Too Many Requests: Rate Limit aşıldı.
+- 500 Internal Server Error: Beklenmedik sunucu hatası.
