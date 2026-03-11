@@ -1,17 +1,24 @@
-# Anime API
+# Weeb API
 
-Weeb CLI için geliştirilen, resmi (QWHUEGQWUTWEGT) anime API'si için dökümantasyon.
+Documentation for the official (QWHUEGQWUTWEGT) anime API, developed for the Weeb ecosystem.
 
 ---
 
-## API Dökümantasyonu
+## Related Projects
 
-### Anime Listesi (GET /animes)
-Tüm animeleri sayfalamalı olarak listeler.
+- [Weeb CLI](https://github.com/ewgsta/weeb-cli) - Command-line interface for accessing this API.
+- [Weeb GUI](https://github.com/ewgsta/weeb-gui) - Graphical user interface for browsing and watching.
 
-**Parametreler:**
-- page: Sayfa numarası (Varsayılan: 1)
-- limit: Sayfa başına öğe (Varsayılan: 20)
+---
+
+## API Documentation
+
+### Anime List (GET /animes)
+Lists all animes with pagination.
+
+**Parameters:**
+- `page`: Page number (Default: 1)
+- `limit`: Items per page (Default: 20)
 
 **Response (200 OK):**
 ```json
@@ -32,11 +39,11 @@ Tüm animeleri sayfalamalı olarak listeler.
 
 ---
 
-### Anime Detayi (GET /animes/:slug)
-Animenin bölümleri, kategorileri ve ilişkili içerikleriyle birlikte tüm detayını getirir.
+### Anime Detail (GET /animes/:slug)
+Retrieves full details of an anime, including episodes, categories, and related content.
 
-**Parametreler:**
-- :slug: Animenin benzersiz slug bilgisi (Orn: ubel-blatt).
+**Parameters:**
+- `:slug`: Unique slug of the anime (e.g., `ubel-blatt`).
 
 **Response (200 OK):**
 ```json
@@ -44,8 +51,8 @@ Animenin bölümleri, kategorileri ve ilişkili içerikleriyle birlikte tüm det
   "data": {
     "id": "6781edaad8b0745f144982ef",
     "name": "Ubel Blatt",
-    "description": "Destansı bir fantastik macera...",
-    "categories": ["Aksiyon", "Macera"],
+    "description": "An epic fantasy adventure...",
+    "categories": ["Action", "Adventure"],
     "episodes": [
       {
         "episode_number": 1,
@@ -66,15 +73,15 @@ Animenin bölümleri, kategorileri ve ilişkili içerikleriyle birlikte tüm det
 ---
 
 ### Video Stream (GET /watch/:token)
-**Not:** Bu endpoint doğrudan video verisini (binary) döner. Token'lar zaman damgası içerir ve geçicidir. HTML5 Video Player ile uyumludur (Range headers desteklenir).
+**Note:** This endpoint returns direct video data (binary). Tokens include a timestamp and are temporary. Compatible with HTML5 Video Player (supports Range headers).
 
 ---
 
-### Arama (GET /search)
-İsim bazlı hızlı arama yapar.
+### Search (GET /search)
+Performs a fast name-based search.
 
-**Parametreler:**
-- q: Arama terimi (Minimum 2 karakter).
+**Parameters:**
+- `q`: Search term (Minimum 2 characters).
 
 **Response (200 OK):**
 ```json
@@ -92,22 +99,22 @@ Animenin bölümleri, kategorileri ve ilişkili içerikleriyle birlikte tüm det
 
 ---
 
-### Kategoriler ve Filtreleme
+### Categories and Filtering
 
-| Endpoint | Aciklama |
+| Endpoint | Description |
 | :--- | :--- |
-| GET /categories | Tüm kategorileri ve ID'lerini listeler. |
-| GET /categories/:id/animes | Belirli bir kategori ID'sine sahip tüm animeleri listeler. |
+| GET /categories | Lists all categories and their IDs. |
+| GET /categories/:id/animes | Lists all animes with a specific category ID. |
 
-**Kategori ID Tablosu:**
-1: Aksiyon, 2: Askeri, 3: Bilim Kurgu, 4: Büyü, 5: Doğaüstü, 6: Dram, 7: Ecchi, 8: Fantastik, 9: Gerilim, 10: Gizem... (Tamamı /categories endpoint'inden alınabilir).
+**Category ID Table:**
+1: Action, 2: Military, 3: Sci-Fi, 4: Magic, 5: Supernatural, 6: Drama, 7: Ecchi, 8: Fantasy, 9: Thriller, 10: Mystery... (Complete list can be retrieved from the `/categories` endpoint).
 
 ---
 
-## Hata Yonetimi
+## Error Handling
 
-- 400 Bad Request: Eksik veya hatalı parametre.
-- 403 Forbidden: IP Yasaklı veya Token Geçersiz.
-- 404 Not Found: Kayıt bulunamadı.
-- 429 Too Many Requests: Rate Limit aşıldı.
-- 500 Internal Server Error: Beklenmedik sunucu hatası.
+- 400 Bad Request: Missing or invalid parameters.
+- 403 Forbidden: IP Banned or Invalid Token.
+- 404 Not Found: Record not found.
+- 429 Too Many Requests: Rate Limit exceeded.
+- 500 Internal Server Error: Unexpected server error.
