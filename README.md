@@ -1,6 +1,6 @@
 # Weeb API
 
-Documentation for the official (QWHUEGQWUTWEGT) anime API, developed for the Weeb ecosystem.
+Documentation for the official anime API, developed for the Weeb.
 
 ---
 
