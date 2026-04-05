@@ -1,14 +1,7 @@
-# Weeb API
+# Anime API.
 
-Documentation for the official anime API, developed for the Weeb.
-
----
-
-## Related Projects
-
-- [Weeb CLI](https://github.com/ewgsta/weeb-cli) - Command-line interface for accessing this API.
-- [Weeb GUI](https://github.com/ewgsta/weeb-gui) - Graphical user interface for browsing and watching.
-
+- [Weeb CLI](https://github.com/ewgsta/weeb-cli)
+- 
 ---
 
 ## API Documentation
