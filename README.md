@@ -1,7 +1,5 @@
 # Anime API.
 
-[Weeb CLI](https://github.com/ewgsta/weeb-cli)
-
 ---
 
 ## API Documentation
